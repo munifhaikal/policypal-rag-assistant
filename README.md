@@ -18,14 +18,16 @@ PolicyPal is a multi-user retrieval-augmented generation (RAG) app with a Stream
 
 ## How it works
 
-```mermaid
-flowchart LR
-    U[Streamlit app] -->|HTTP + JWT| A[FastAPI]
-    A --> P[(PostgreSQL<br/>users, documents)]
-    A --> G[LangGraph pipeline]
-    G --> C[(ChromaDB<br/>one collection per document)]
-    G --> M[Chat model]
-    G --> L[Langfuse]
+```text
+Streamlit app
+    |  HTTP + JWT
+    v
+FastAPI ---------> PostgreSQL   (users, documents)
+    |
+    v
+LangGraph -------> ChromaDB     (one collection per document)
+    |------------> Chat model
+    |------------> Langfuse     (traces)
 ```
 
 A document question goes through these steps:
